@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>MyStillMyArt:3 — İçindeki sanatçıyı serbest bırak</title>
+<meta name="claude:search" content="MyStillMyArt:3, sanatçıların roman, manga, dijital resim, fotoğraf gibi her türlü eserini yayımladığı ücretsiz bir galeri ve topluluktur. Profiller, takip, beğeni, yorum, eser arama, sesli okuma ve çizim referansı bölümü vardır. Fraktur başlıklı, italik yazılı, arka planı seçilebilen sıcak bir tasarımı vardır.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Inter:ital,wght@1,400;1,500;1,700&display=swap">
+<style>
+:root{--bg:#f6f1e9;--card:#fffdf9;--ink:#221d18;--muted:#6f655a;--line:#e3d9ca;--accent:#c2492d;--ai:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171412;--card:#211c18;--ink:#f1e9de;--muted:#a79b8d;--line:#352d26;--accent:#e2704f;--ai:#1a0f0b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171412;--card:#211c18;--ink:#f1e9de;--muted:#a79b8d;--line:#352d26;--accent:#e2704f;--ai:#1a0f0b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:italic 16px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font:italic 700 1.3rem/1.2 Inter,system-ui,sans-serif;margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 0;gap:10px;flex-wrap:wrap}
+nav div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.logo{font:700 1.9rem UnifrakturCook,"Old English Text MT",serif;cursor:pointer;background:none;border:0;color:var(--ink);padding:0}
+.btn{background:var(--accent);color:var(--ai);border:0;border-radius:999px;padding:9px 18px;font:italic 600 .9rem Inter,sans-serif;cursor:pointer}
+.btn.g{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.6}
+input[type=color]{width:34px;height:34px;padding:2px;border-radius:50%;cursor:pointer}
+.hero{padding:34px 0 10px;max-width:720px}
+.hero h1{font-size:clamp(1.9rem,5.5vw,3.2rem);line-height:1.1}
+.hero p{color:var(--muted);margin:12px 0 0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 20px}
+.chip{border:1px solid var(--line);background:none;color:var(--ink);padding:6px 14px;border-radius:999px;cursor:pointer;font:italic 500 .88rem Inter,sans-serif;text-decoration:none}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px;padding-bottom:36px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{aspect-ratio:4/3;background:linear-gradient(135deg,var(--line),var(--bg));display:flex;align-items:center;justify-content:center;font:700 2.6rem Inter,serif;color:var(--muted);cursor:pointer}
+.art img{width:100%;height:100%;object-fit:cover;display:block}
+.meta{padding:12px 14px 8px}.meta h3{cursor:pointer}
+.by{color:var(--muted);font-size:.88rem;background:none;border:0;padding:0;cursor:pointer;font-family:inherit;font-style:italic;text-decoration:underline}
+.tag{font-size:.72rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.05em}
+.desc{margin:6px 0 0;font-size:.9rem;color:var(--muted)}
+.acts{display:flex;gap:6px;padding:0 12px 12px;margin-top:auto;flex-wrap:wrap}
+.ab{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 12px;font:italic 500 .82rem Inter,sans-serif;cursor:pointer}
+.ab.on{background:var(--accent);color:var(--ai);border-color:var(--accent)}
+.empty{color:var(--muted);text-align:center;padding:34px 10px;grid-column:1/-1}
+.ph{display:flex;gap:18px;align-items:center;padding:24px 0 6px;flex-wrap:wrap}
+.av{width:88px;height:88px;border-radius:50%;background:var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;font:700 2rem Inter,serif;color:var(--muted);flex:none}
+.av.s{width:48px;height:48px;font-size:1.1rem}.av img{width:100%;height:100%;object-fit:cover}
+.pi{flex:1;min-width:220px}.pi h2{font-size:1.8rem}.pi p{margin:6px 0 0;color:var(--muted);white-space:pre-wrap}
+.stats{display:flex;gap:16px;margin-top:8px;font-size:.9rem;color:var(--muted)}.stats b{color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.tabs .chip{white-space:nowrap}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding-bottom:30px;grid-column:1/-1}
+.person{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.det{max-width:760px;margin:0 auto;padding:10px 0 40px}
+.det img{width:100%;border-radius:12px;margin:0 0 12px;display:block}
+.txt{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;max-height:60vh;overflow:auto}
+.cm{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0}
+.cm small{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:14px 0}
+.pg{max-width:760px;margin:0 auto;padding:24px 0 40px}.pg p{color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:.82rem;text-align:center}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(480px,92vw);max-height:92vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;font-size:.84rem;font-weight:600;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input[type=checkbox]{width:auto;margin-right:6px}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.msg{font-size:.86rem;margin-top:10px;color:var(--accent);min-height:1.1em}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;z-index:20;max-width:90vw}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav>
+  <button class="logo" id="home" aria-label="Ana sayfa">MyStillMyArt:3</button>
+  <div>
+    <button class="btn g" data-v="home">Galeri</button><button class="btn g" data-v="ref">Referans</button><button class="btn g" data-v="search">Ara</button><button class="btn g" data-v="about">Hakkımızda</button><button class="btn g" id="mine">Profilim</button>
+    <input type="color" id="bg" value="#f6f1e9" title="Arka plan rengi" aria-label="Arka plan rengi"><button class="btn" id="open">Eser yayımla</button>
+  </div>
+</nav>
+<div id="app"></div>
+<footer>© 2026 MyStillMyArt:3 — Tüm hakları saklıdır. Eserlerin telif hakları sahiplerine aittir. Tamamen ücretsiz.</footer>
+</div>
+
+<dialog id="dlg">
+  <h2>Eser yayımla</h2>
+  <label for="f-title">Eser adı</label><input id="f-title" maxlength="80">
+  <label for="f-cat">Tür</label><select id="f-cat"></select>
+  <label for="f-desc">Kısa açıklama</label><textarea id="f-desc" maxlength="300"></textarea>
+  <label for="f-text">Yazılı eser metni (roman, öykü, şiir… sesli okunabilir)</label><textarea id="f-text" maxlength="20000"></textarea>
+  <label for="f-img">Görseller (en fazla 6, her biri 5 MB’a kadar)</label><input id="f-img" type="file" accept="image/*" multiple>
+  <label for="f-file">Dosya (PDF, TXT, MD, CSV veya JSON, en fazla 10 MB)</label><input id="f-file" type="file" accept=".pdf,.txt,.md,.csv,.json">
+  <label><input type="checkbox" id="f-own">Bu eserin telif hakkı bana aittir.</label>
+  <div class="msg" id="msg"></div>
+  <div class="row"><button class="btn g" id="cancel" type="button">Vazgeç</button><button class="btn" id="send" type="button">Yayımla</button></div>
+</dialog>
+<dialog id="pdlg">
+  <h2>Profili düzenle</h2>
+  <label for="p-name">Görünen ad</label><input id="p-name" maxlength="50">
+  <label for="p-bio">Hakkında</label><textarea id="p-bio" maxlength="400"></textarea>
+  <label for="p-img">Profil fotoğrafı (en fazla 5 MB)</label><input id="p-img" type="file" accept="image/*">
+  <div class="msg" id="pmsg"></div>
+  <div class="row"><button class="btn g" id="pcancel" type="button">Vazgeç</button><button class="btn" id="psave" type="button">Kaydet</button></div>
+</dialog>
+<div id="toast" hidden></div>
+
+<script>
+const CATS=["Resim","Çizim","Dijital sanat","Manga","Roman / Yazı","Fotoğraf","Heykel","Seramik","Uygulama","Diğer"];
+const REFS=[["Anatomi","human anatomy drawing reference"],["Bina / mimari","architecture building drawing reference"],["El ve ayak","hands feet drawing reference"],["Yüz ifadeleri","facial expressions drawing reference"],["Poz","dynamic pose drawing reference"],["Manzara","landscape drawing reference"],["Hayvan","animal anatomy drawing reference"],["Kıyafet kıvrımları","clothing folds drawing reference"],["Perspektif","perspective drawing reference"],["Karakter tasarımı","character design sheet reference"]];
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let me=null,db=null,assets=null,sample=null,live=false,works=[],profs={},acts={},cms=[],view={t:"home"},filter="Tümü",draft="";
+const A=u=>({following:[],liked:[],saved:[],...(acts[u]||{})});
+const nm=u=>(profs[u]&&profs[u].name)||"Sanatçı";
+const toast=m=>{const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,4000)};
+const need=()=>{if(!live||!db||!me){toast("Bu işlem için galeriye katkı yetkisiyle giriş yapmış olmalısın.");return false}return true};
+const go=v=>{try{speechSynthesis.cancel()}catch(e){}view=v;render();window.scrollTo(0,0)};
+const followers=u=>Object.keys(acts).filter(x=>(acts[x].following||[]).includes(u));
+const likes=id=>Object.values(acts).filter(a=>(a.liked||[]).includes(id)).length;
+const cover=w=>(w.images&&w.images[0])||w.imageId;
+const tr=s=>(s||"").toLocaleLowerCase("tr");
+/* argo süzgeci */
+const norm=s=>tr(s).replace(/ı/g,"i").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ş/g,"s").replace(/ç/g,"c").replace(/ğ/g,"g").replace(/[^a-z0-9 ]/g," ").replace(/(.)\1{2,}/g,"$1");
+const STEM=["sikt","sikeyim","sikik","orospu","yarrak","yarak","amina","amini","gotver","fuck","shit","bitch","asshole"],EXACT=["amk","aq","got","sik","pic","bok","ibne","pust","gavat"];
+const bad=t=>norm(t).split(/\s+/).some(w=>EXACT.includes(w)||STEM.some(s=>w.startsWith(s)));
+
+function setBg(c){const n=parseInt(c.slice(1),16),L=((n>>16)*.299+(n>>8&255)*.587+(n&255)*.114)/255,ink=L>.55?"#221d18":"#f4ede4",s=document.documentElement.style;
+  s.setProperty("--bg",c);s.setProperty("--ink",ink);s.setProperty("--ai",L>.55?"#fff":"#1a0f0b");
+  s.setProperty("--card","color-mix(in srgb,"+c+" 88%,"+(L>.55?"#fff":"#000")+")");
+  s.setProperty("--line","color-mix(in srgb,"+ink+" 18%,"+c+")");s.setProperty("--muted","color-mix(in srgb,"+ink+" 62%,"+c+")");
+  try{localStorage.setItem("bg",c)}catch(e){}}
+async function toggle(key,id){
+  if(!need())return;
+  const a=A(me),l=a[key].includes(id)?a[key].filter(x=>x!==id):[...a[key],id],n={...a,[key]:l};acts[me]=n;render();
+  try{await db.doc("acts/"+me).set(n)}catch(e){toast("Kaydedilemedi, tekrar dene.")}
+}
+function img(id,alt){const i=document.createElement("img");i.src="/_blob/"+id;i.alt=alt||"";i.loading="lazy";return i}
+function avatar(u,small){const a=el("div","av"+(small?" s":"")),p=profs[u];if(p&&p.avatarId)a.appendChild(img(p.avatarId));else a.textContent=nm(u).charAt(0).toUpperCase();return a}
+function acts2(w){
+  const r=el("div","acts"),a=A(me||"_");
+  const lb=el("button","ab"+(a.liked.includes(w.id)?" on":""),"♥ "+likes(w.id));lb.onclick=()=>toggle("liked",w.id);
+  const sb=el("button","ab"+(a.saved.includes(w.id)?" on":""),a.saved.includes(w.id)?"Kaydedildi":"Kaydet");sb.onclick=()=>toggle("saved",w.id);
+  r.append(lb,sb);
+  if(me&&w.ownerId===me){const d=el("button","ab","Sil");d.onclick=async()=>{if(!d.dataset.s){d.dataset.s=1;d.textContent="Emin misin?";setTimeout(()=>{delete d.dataset.s;d.textContent="Sil"},3000);return}
+    try{await db.doc("works/"+w.id).delete();if(view.t==="work")go({t:"home"})}catch(e){toast("Silinemedi.")}};r.appendChild(d)}
+  return r;
+}
+function owner(w){const b=el("button","by",w.ownerId?nm(w.ownerId):(w.artist||"Sanatçı"));if(w.ownerId)b.onclick=()=>go({t:"profile",id:w.ownerId,tab:"pub"});return b}
+function card(w){
+  const c=el("article","card"),a=el("div","art"),cv=cover(w);
+  if(cv)a.appendChild(img(cv,w.title));else a.textContent=(w.title||"?").charAt(0).toUpperCase();
+  a.onclick=()=>go({t:"work",id:w.id});
+  const m=el("div","meta"),h=el("h3",null,w.title);h.onclick=a.onclick;
+  m.append(h,owner(w),el("br"),el("span","tag",w.cat));
+  if(w.desc)m.appendChild(el("p","desc",w.desc));
+  c.append(a,m,acts2(w));return c;
+}
+function grid(list,msg){const g=el("div","grid");if(!list.length)g.appendChild(el("div","empty",msg));[...list].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).forEach(w=>g.appendChild(card(w)));return g}
+function people(ids,msg){
+  const g=el("div","grid");if(!ids.length){g.appendChild(el("div","empty",msg));return g}
+  const p=el("div","people");
+  ids.forEach(u=>{const b=el("button","person");b.append(avatar(u,true),el("b",null,nm(u)));b.onclick=()=>go({t:"profile",id:u,tab:"pub"});p.appendChild(b)});
+  g.appendChild(p);return g;
+}
+function speak(t){const s=window.speechSynthesis;if(!s){toast("Tarayıcın sesli okumayı desteklemiyor.");return}
+  s.cancel();(t.match(/[^.!?\n]+[.!?]*/g)||[t]).forEach(p=>{if(!p.trim())return;const u=new SpeechSynthesisUtterance(p.trim());u.lang="tr-TR";s.speak(u)})}
+async function postComment(wid,inp,msg){
+  const t=inp.value.trim();if(!t||!need())return;
+  if(bad(t)){msg.textContent="⚠️ Yorumunda uygunsuz (argo) ifadeler var. Lütfen saygılı bir dil kullan; yorumun gönderilmedi.";return}
+  try{await db.doc("comments/c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({workId:wid,ownerId:me,text:t.slice(0,500),createdAt:Date.now()});draft="";inp.value="";msg.textContent=""}
+  catch(e){msg.textContent="Yorum gönderilemedi."}
+}
+function viewWork(app){
+  const w=works.find(x=>x.id===view.id);
+  if(!w){app.appendChild(el("div","empty","Eser bulunamadı."));return}
+  const d=el("div","det");
+  const ims=(w.images&&w.images.length)?w.images:(w.imageId?[w.imageId]:[]);
+  ims.forEach(i=>d.appendChild(img(i,w.title)));
+  d.append(el("h2",null,w.title),owner(w),el("br"),el("span","tag",w.cat));
+  if(w.desc)d.appendChild(el("p",null,w.desc));
+  if(w.text){
+    const r=el("div","acts"),p=el("button","ab","🔊 Sesli oku"),s=el("button","ab","⏹ Durdur");
+    p.onclick=()=>speak(w.title+". "+w.text);s.onclick=()=>{try{speechSynthesis.cancel()}catch(e){}};r.append(p,s);
+    d.append(r,el("div","txt",w.text));
+  }
+  if(w.fileId){const a=el("a",null,"📎 Dosyayı aç / indir");a.href="/_blob/"+w.fileId;a.target="_blank";a.rel="noopener noreferrer";d.append(a,el("br"))}
+  d.append(el("small",null,"© "+new Date(w.createdAt||Date.now()).getFullYear()+" "+(w.ownerId?nm(w.ownerId):(w.artist||"Sanatçı"))+". Tüm hakları saklıdır. İzinsiz kopyalanamaz, çoğaltılamaz."),acts2(w));
+  const cb=el("div","box");cb.appendChild(el("h3",null,"Yorumlar"));
+  const list=cms.filter(c=>c.workId===w.id).sort((a,b)=>a.createdAt-b.createdAt);
+  if(!list.length)cb.appendChild(el("p",null,"Henüz yorum yok."));
+  list.forEach(c=>{const m=el("div","cm"),b=el("button","by",nm(c.ownerId));b.onclick=()=>go({t:"profile",id:c.ownerId,tab:"pub"});m.append(b,el("div",null,c.text));
+    if(c.ownerId===me){const x=el("button","ab","Sil");x.onclick=()=>db.doc("comments/"+c.id).delete().catch(()=>toast("Silinemedi."));m.appendChild(x)}cb.appendChild(m)});
+  const ta=el("textarea");ta.placeholder="Saygılı bir yorum yaz…";ta.maxLength=500;ta.value=draft;ta.oninput=()=>draft=ta.value;
+  const msg=el("div","msg"),sb=el("button","btn","Yorum yap");sb.onclick=()=>postComment(w.id,ta,msg);
+  cb.append(ta,msg,sb);d.appendChild(cb);app.appendChild(d);
+}
+function viewProfile(app){
+  const u=view.id,own=u===me,p=profs[u]||{},a=A(u),fs=followers(u),head=el("div","ph"),info=el("div","pi"),st=el("div","stats");
+  [[works.filter(w=>w.ownerId===u).length,"eser"],[fs.length,"takipçi"],[a.following.length,"takip"]].forEach(([n,l])=>{const s=el("span");s.append(el("b",null,n+" "),document.createTextNode(l));st.appendChild(s)});
+  info.append(el("h2",null,nm(u)),el("p",null,p.bio||(own?"Henüz bir açıklama eklemedin. “Profili düzenle” ile kendini tanıt.":"")),st);head.append(avatar(u),info);
+  if(own){const b=el("button","btn g","Profili düzenle");b.onclick=openProfile;head.appendChild(b)}
+  else{const f=A(me||"_").following.includes(u),b=el("button","btn"+(f?" g":""),f?"Takibi bırak":"Takip et");b.onclick=()=>toggle("following",u);head.appendChild(b)}
+  const tabs=el("div","tabs"),T=own?[["pub","Yayınladıklarım"],["fing","Takip ettiklerim"],["fers","Takipçilerim"],["liked","Beğendiklerim"],["saved","Kaydettiklerim"]]:[["pub","Yayınlananlar"],["fing","Takip ettikleri"],["fers","Takipçileri"]];
+  T.forEach(([k,l])=>{const b=el("button","chip"+(view.tab===k?" on":""),l);b.onclick=()=>go({t:"profile",id:u,tab:k});tabs.appendChild(b)});
+  const by=ids=>works.filter(w=>ids.includes(w.id));
+  app.append(head,tabs,{pub:()=>grid(works.filter(w=>w.ownerId===u),"Henüz yayınlanmış eser yok."),fing:()=>people(a.following,"Henüz kimseyi takip etmiyor."),fers:()=>people(fs,"Henüz takipçi yok."),liked:()=>grid(by(a.liked),"Beğendiğin eser yok."),saved:()=>grid(by(a.saved),"Kaydettiğin eser yok.")}[view.tab]());
+}
+function viewSearch(app){
+  const pg=el("div","pg"),inp=el("input");inp.type="search";inp.placeholder="Sanatçı, eser adı veya tür ara…";inp.value=view.q||"";
+  const out=el("div");pg.append(el("h2",null,"Sanatçı ve eser ara"),el("br"),inp,out);app.appendChild(pg);
+  const run=()=>{view.q=inp.value;out.textContent="";const q=tr(inp.value.trim());if(!q){out.appendChild(el("p",null,"Aramak için yazmaya başla."));return}
+    const ps=Object.keys(profs).filter(u=>tr(profs[u].name+" "+(profs[u].bio||"")).includes(q));
+    const ws=works.filter(w=>tr([w.title,w.desc,w.cat,w.ownerId?nm(w.ownerId):""].join(" ")).includes(q));
+    out.append(el("h3",null,"Sanatçılar"),people(ps,"Eşleşen sanatçı yok."),el("h3",null,"Eserler"),grid(ws,"Eşleşen eser yok."))};
+  inp.oninput=run;run();
+}
+const pin=q=>"https://www.pinterest.com/search/pins/?q="+encodeURIComponent(q);
+function pinLink(label,q){const a=el("a","chip",label);a.href=pin(q);a.target="_blank";a.rel="noopener noreferrer";return a}
+function viewRef(app){
+  const pg=el("div","pg");pg.append(el("h2",null,"Referans"),el("p",null,"Kendini geliştirmek için çizim referansları bul. Aradığını tarif et; yapay zekâ en uygun arama ifadelerini üretsin, sonuçlar Pinterest’te açılsın."));
+  const box=el("div","box"),inp=el("input");inp.placeholder="Örn. koşan bir atın yandan görünümü, gotik katedral iç mekânı…";
+  const out=el("div","chips"),btn=el("button","btn","Referans bul");
+  btn.onclick=async()=>{const q=inp.value.trim();if(!q)return;out.textContent="";
+    if(!sample){out.appendChild(pinLink("Pinterest’te ara: "+q,q+" drawing reference"));return}
+    btn.disabled=true;
+    try{const r=await sample.json("Bir kullanıcı çizim referansı arıyor: "+JSON.stringify(q)+". Pinterest’te bunu bulmaya yarayacak 4 kısa, İngilizce arama ifadesi üret. Yalnızca JSON dizi döndür, örnek: [\"a\",\"b\"]");
+      (Array.isArray(r)?r:[]).slice(0,4).forEach(x=>out.appendChild(pinLink(String(x),String(x))));
+      if(!out.children.length)out.appendChild(pinLink("Pinterest’te ara: "+q,q+" drawing reference"));
+    }catch(e){out.appendChild(pinLink("Pinterest’te ara: "+q,q+" drawing reference"))}
+    btn.disabled=false};
+  box.append(inp,el("br"),el("br"),btn,el("br"),el("br"),out);
+  const cats=el("div","chips");REFS.forEach(([l,q])=>cats.appendChild(pinLink(l,q)));
+  pg.append(box,el("h3",null,"Hazır konular"),el("br"),cats,el("p",null,"Referanslar Pinterest’te kendi sayfasında açılır; görseller sitemizde saklanmaz."));app.appendChild(pg);
+}
+function viewAbout(app){
+  const pg=el("div","pg");pg.append(el("h2",null,"Hakkımızda"),el("br"),el("p",null,"Bu siteyi sizler ve sizin eserlerinizi ağırlamak için kurdum. Beğenmenizi temenni ederim. Çalışmalarınızı görmeyi sabırsızlıkla bekliyorum:3"),el("p",null,"2026 yılında kuruldu. MyStillMyArt:3 tamamen ücretsizdir."));app.appendChild(pg);
+}
+function render(){
+  const app=$("app");app.textContent="";
+  if(view.t==="home"){
+    const h=el("header","hero");h.append(el("h1",null,"İçindeki sanatçıyı serbest bırak"),el("p",null,"Roman, manga, dijital resim, fotoğraf… Her türlü eserini yayımla, profilini oluştur, diğer sanatçıları takip et. Tamamen ücretsiz."));
+    const ch=el("div","chips");["Tümü",...CATS].forEach(c=>{const b=el("button","chip"+(c===filter?" on":""),c);b.onclick=()=>{filter=c;render()};ch.appendChild(b)});
+    app.append(h,ch,grid(works.filter(w=>filter==="Tümü"||w.cat===filter),live?"Bu türde henüz eser yok. İlk eseri sen yayımla!":"Galeri yükleniyor…"));
+  }else({work:viewWork,profile:viewProfile,search:viewSearch,ref:viewRef,about:viewAbout}[view.t])(app);
+}
+async function up(f,max){if(f.size>max)throw new Error("big");return (await assets.upload(f)).id}
+async function send(){
+  const s=$("msg"),title=$("f-title").value.trim(),text=$("f-text").value.trim(),ims=[...$("f-img").files],file=$("f-file").files[0];
+  if(!title){s.textContent="Eser adı gerekli.";return}
+  if(!$("f-own").checked){s.textContent="Telif hakkının sana ait olduğunu onaylamalısın.";return}
+  if(ims.length>6){s.textContent="En fazla 6 görsel ekleyebilirsin.";return}
+  if(!text&&!ims.length&&!file){s.textContent="En az bir görsel, dosya veya metin ekle.";return}
+  if((ims.length||file)&&!assets){s.textContent="Dosya yükleme bu hesapta kapalı.";return}
+  $("send").disabled=true;s.textContent="Yükleniyor…";
+  try{
+    const images=[];for(const f of ims)images.push(await up(f,5242880));
+    const fileId=file?await up(file,10485760):null;
+    await db.doc("works/w"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)).set({title,ownerId:me,cat:$("f-cat").value,desc:$("f-desc").value.trim(),text,images,fileId,fileName:file?file.name:null,createdAt:Date.now()});
+    ["f-title","f-desc","f-text","f-img","f-file"].forEach(k=>$(k).value="");$("f-own").checked=false;$("dlg").close();
+    if(!profs[me])toast("Eserin yayında! Profilini düzenleyip adını ekleyebilirsin.");
+  }catch(e){s.textContent=e.message==="big"?"Bir dosya çok büyük.":"Yayımlanamadı, tekrar dene."}
+  $("send").disabled=false;
+}
+function openProfile(){const p=profs[me]||{};$("p-name").value=p.name||"";$("p-bio").value=p.bio||"";$("p-img").value="";$("pmsg").textContent="";$("pdlg").showModal()}
+async function saveProfile(){
+  const s=$("pmsg"),name=$("p-name").value.trim(),file=$("p-img").files[0];
+  if(!name){s.textContent="Bir görünen ad yaz.";return}
+  $("psave").disabled=true;s.textContent="Kaydediliyor…";
+  try{
+    let avatarId=(profs[me]||{}).avatarId||null;
+    if(file){if(!assets)throw 0;avatarId=await up(file,5242880)}
+    const d={name,bio:$("p-bio").value.trim(),avatarId,updatedAt:Date.now()};
+    await db.doc("profiles/"+me).set(d);profs[me]=d;$("pdlg").close();render();
+  }catch(e){s.textContent="Kaydedilemedi (fotoğraf 5 MB’dan küçük olmalı)."}
+  $("psave").disabled=false;
+}
+CATS.forEach(c=>{const o=document.createElement("option");o.textContent=c;$("f-cat").appendChild(o)});
+$("home").onclick=()=>go({t:"home"});
+document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>go({t:b.dataset.v}));
+$("mine").onclick=()=>{if(!need())return;go({t:"profile",id:me,tab:"pub"});if(!profs[me])openProfile()};
+$("open").onclick=()=>{if(!need())return;$("msg").textContent="";$("dlg").showModal()};
+$("cancel").onclick=()=>$("dlg").close();$("send").onclick=send;$("pcancel").onclick=()=>$("pdlg").close();$("psave").onclick=saveProfile;
+$("bg").oninput=e=>setBg(e.target.value);
+try{const c=localStorage.getItem("bg");if(c){setBg(c);$("bg").value=c}}catch(e){}
+render();
+(async()=>{
+  try{
+    db=await claude.use("db");assets=await claude.use("assets");sample=await claude.use("sample");
+    const user=await claude.use("user");if(!db)throw 0;
+    if(user)try{me=await user.id()}catch(e){}
+    const watch=(p,fn)=>db.collection(p).onSnapshot(s=>{live=true;fn(s.docs);render()},()=>{});
+    watch("works",d=>works=d.map(x=>({id:x.id,...x.data()})));
+    watch("profiles",d=>{profs={};d.forEach(x=>profs[x.id]=x.data())});
+    watch("acts",d=>{acts={};d.forEach(x=>acts[x.id]=x.data())});
+    watch("comments",d=>cms=d.map(x=>({id:x.id,...x.data()})));
+  }catch(e){render()}
+})();
+</script>
+</body>
+</html>
